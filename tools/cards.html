@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face{font-family:'GmarketSans';font-weight:700;src:url('./fonts/GmarketSansBold.woff') format('woff')}
+  @font-face{font-family:'GmarketSans';font-weight:500;src:url('./fonts/GmarketSansMedium.woff') format('woff')}
+  @font-face{font-family:'Pretendard';font-weight:400;src:url('./fonts/Pretendard-Regular.woff2') format('woff2')}
+  @font-face{font-family:'Pretendard';font-weight:600;src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2')}
+  @font-face{font-family:'D2Coding';src:url('./fonts/D2Coding.woff') format('woff')}
+  :root{
+    --ink:#0d1321; --panel:#151d2e; --line:#2a3550;
+    --text:#e8edf7; --dim:#98a4bd; --yellow:#ffd43b; --blue:#6aa9dd;
+    --mono:'D2Coding',ui-monospace,monospace;
+    --sans:'Pretendard',sans-serif;
+    --display:'GmarketSans','Pretendard',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#333;display:flex;flex-direction:column;gap:40px;padding:40px;font-family:var(--sans)}
+  .card{
+    width:1080px;height:1080px;background:var(--ink);color:var(--text);
+    position:relative;overflow:hidden;
+    /* 내용 영역 = 가운데 720×900 (정확히 4:5), 좌우 여백 각 180px */
+    padding:90px 180px;
+    display:flex;flex-direction:column;
+  }
+  /* 좌우 여백선 — 4:5 내용 기둥을 은은하게 표시 */
+  .card::before,.card::after{
+    content:'';position:absolute;top:60px;bottom:60px;width:1px;background:var(--line);
+  }
+  .card::before{left:150px} .card::after{right:150px}
+  .eyebrow{
+    font-family:var(--mono);font-size:22px;color:var(--blue);
+    letter-spacing:1px;display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .eyebrow .num{color:var(--dim)}
+  h1{font-family:var(--display);font-weight:700;font-size:58px;line-height:1.42;letter-spacing:-.5px;margin-top:46px;word-break:keep-all}
+  h1 .y{color:var(--yellow)}
+  .body{font-size:30px;font-weight:400;line-height:1.78;color:var(--dim);margin-top:38px;word-break:keep-all;letter-spacing:-.2px}
+  .body b{color:var(--text);font-weight:600}
+  .body .y{color:var(--yellow);font-weight:700}
+  .spacer{flex:1}
+  .bootline{
+    font-family:var(--mono);font-size:22px;color:var(--yellow);
+    border-top:1px solid var(--line);padding-top:28px;line-height:1.5;
+  }
+  .bootline .p{color:var(--dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+  .chip{
+    font-family:var(--mono);font-size:24px;color:var(--text);
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:12px;padding:12px 20px;
+  }
+  .big-code{
+    font-family:var(--mono);font-size:30px;background:#0a0f1c;border:1px solid var(--line);
+    border-radius:16px;padding:30px 34px;margin-top:44px;line-height:1.7;color:var(--text);
+  }
+  .big-code .c{color:#5f7396} .big-code .y{color:var(--yellow)} .big-code .ok{color:#5dd39e}
+</style>
+</head>
+<body>
+
+<!-- 01 표지 -->
+<div class="card">
+  <div class="eyebrow"><span>브라우저의 재발견</span><span class="num">01 / 06</span></div>
+  <h1>파이썬을<br><span class="y">설치하지 않고</span><br>파이썬을 돌렸다.</h1>
+  <p class="body">크롬에서. HTML 파일 <b>한 장</b>으로.</p>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> 지금 이 순간, 당신의 크롬은<br>파이썬 인터프리터입니다.</div>
+</div>
+
+<!-- 02 주장 -->
+<div class="card">
+  <div class="eyebrow"><span>HTML로 파이썬을 한다</span><span class="num">02 / 06</span></div>
+  <h1>당신 PC에는 이미<br><span class="y">실행 환경</span>이<br>깔려 있다</h1>
+  <p class="body">파이썬은 <b>설치</b>가 필요하고,<br>프로그램은 <b>관리자 승인</b>이 필요하다.<br><br>브라우저는? 이미 모든 PC에 있다.<br>업무망도 못 막는다 —<br><span class="y">업무 자체가 브라우저로 돌아가니까.</span></p>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> 진입장벽의 본질 = 실행 환경이 이미 있느냐</div>
+</div>
+
+<!-- 03 증거 -->
+<div class="card">
+  <div class="eyebrow"><span>HTML로 파이썬을 한다</span><span class="num">03 / 06</span></div>
+  <h1>HTML 한 장 =<br><span class="y">워크벤치 14종</span></h1>
+  <div class="chips">
+    <span class="chip">파이썬 콘솔</span><span class="chip">pandas 분석</span>
+    <span class="chip">Matplotlib 차트</span><span class="chip">CSV 자동분석</span>
+    <span class="chip">엑셀 생성</span><span class="chip">통계 검정</span>
+    <span class="chip">머신러닝</span><span class="chip">이미지 처리</span>
+    <span class="chip">수식 계산</span><span class="chip">HWPX 해부</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> 설치 0 · 서버 0 · 승인 0</div>
+</div>
+
+<!-- 04 폐쇄망 -->
+<div class="card">
+  <div class="eyebrow"><span>HTML로 파이썬을 한다</span><span class="num">04 / 06</span></div>
+  <h1>인터넷을 꺼도<br><span class="y">돈다</span></h1>
+  <p class="body">라이브러리를 <b>/libs/ 폴더</b>에 담아<br>USB로 반입하면 끝.<br><br>데이터는 기기 밖으로<br><b>한 발짝도 안 나간다.</b><br><span class="y">망분리 환경 맞춤.</span></p>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> ./libs/pyodide/ 발견 — 폐쇄망 모드로 기동</div>
+</div>
+
+<!-- 05 HWPX -->
+<div class="card">
+  <div class="eyebrow"><span>HTML로 파이썬을 한다</span><span class="num">05 / 06</span></div>
+  <h1>한글파일의 정체는<br><span class="y">ZIP + XML</span></h1>
+  <p class="body">그래서 한글 프로그램 없이<br>공문을 <b>열고, 읽고,</b><br>이름·날짜만 바꿔 <b>다시 조립</b>한다.</p>
+  <div class="big-code"><span class="c"># 라이브러리 0개, 내장 기능만으로</span><br>zipfile → 치환 → 재조립<br><span class="ok">✓ 한글에서 100% 열림</span></div>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> .hwpx의 속살을 처음 보는 순간</div>
+</div>
+
+<!-- 06 마무리 -->
+<div class="card">
+  <div class="eyebrow"><span>브라우저의 재발견</span><span class="num">06 / 06</span></div>
+  <h1>배포는<br><span class="y">이메일 첨부</span>면<br>충분하다</h1>
+  <p class="body">파일 하나 보내면<br>그게 <b>설치이자 배포.</b><br><br>원리 하나를 알면<br>도구는 갈아탈 수 있다.</p>
+  <div class="spacer"></div>
+  <div class="bootline"><span class="p">[boot]</span> 시리즈 계속 → 팔로우</div>
+</div>
+
+</body>
+</html>
